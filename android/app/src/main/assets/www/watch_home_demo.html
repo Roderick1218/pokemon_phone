@@ -6778,7 +6778,7 @@ Object.assign(pokepet, {
   draw_trade() {
     ctx.fillStyle = "#07151a"; ctx.fillRect(0, 0, S, S); const tr = this.tr || (this.trReset(), this.tr), s = this.s;
     const btn = (x, y, w, h, lab, col, fn, size) => { roundRect(x, y, w, h, h / 2); ctx.fillStyle = col; ctx.fill(); this.st(lab, x + w / 2, y + h / 2, size || 13, "#fff", 800); if (fn) this.reg(x, y, w, h, fn); };
-    const mon = (m, cx, cy, who) => { if (!m) { this.st(who, cx, cy, 11, "#7a8a90", 700); return; } const o = ppSpr(m.id, "Idle", m.shiny); if (o) { const sc = Math.min(2, 70 / o.fh, 80 / o.fw); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(o.img, 0, 0, o.fw, o.fh, cx - o.fw * sc / 2, cy - 40 - o.fh * sc / 2 + 30, o.fw * sc, o.fh * sc); ctx.restore(); } this.st(ppEnames(m.id), cx, cy + 36, 13, "#fff", 800); this.st("Lv" + ppLvl(m.exp, m).l + (m.shiny ? " ✨" : ""), cx, cy + 54, 11, "#ffe27a", 800); };
+    const mon = (m, cx, cy, who) => { if (!m) { this.st(who, cx, cy, 11, "#7a8a90", 700); return; } const o = ppSpr(m.id, "Idle", m.shiny); if (o) { const sc = Math.min(3, 92 / o.fh, 100 / o.fw); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(o.img, 0, 0, o.fw, o.fh, cx - o.fw * sc / 2, cy - 2 - o.fh * sc / 2, o.fw * sc, o.fh * sc); ctx.restore(); } this.st(ppEnames(m.id), cx, cy + 52, 13, "#fff", 800); this.st("Lv" + ppLvl(m.exp, m).l + (m.shiny ? " ✨" : ""), cx, cy + 70, 11, "#ffe27a", 800); };
     this.title("交换", tr.peer ? "和 " + tr.peer : "");
     if (!window.PPNATIVE) { this.st("蓝牙交换要在手机 App 里用", C, 200, 14, "#cfe", 800); this.st("网页版没有蓝牙", C, 228, 11, "#7a8a90", 700); this.back(); return; }
     if (tr.ph === "menu") {
@@ -6808,8 +6808,8 @@ Object.assign(pokepet, {
     }
     if (tr.ph === "review") {
       mon(tr.mine && tr.mine.mon, 120, 150, ""); mon(tr.theirs && tr.theirs.mon, 330, 150, "朋友还在挑…"); this.st("⇄", C, 170, 30, "#7fe0d0", 800);
-      this.st("你的", 120, 118, 11, "#9fb8c0", 700); this.st("朋友的", 330, 118, 11, "#9fb8c0", 700);
-      const tg = tr.theirs && ((window.POKE_EVO || {})[tr.theirs.mon.id] || []).some((r) => r.trade); if (tg) { const tos = ((window.POKE_EVO || {})[tr.theirs.mon.id] || []).filter((r) => r.trade).slice(0, 2); this.st("交换后会进化成", C - 54, 246, 12, "#ffd75a", 800); tos.forEach((r, i) => { const o = ppSpr(r.to, "Idle", tr.theirs.mon.shiny); if (o) { const sc = Math.min(2, 38 / o.fh, 44 / o.fw), cx = C + 62 + i * 52; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(o.img, 0, 0, o.fw, o.fh, cx - o.fw * sc / 2, 246 - o.fh * sc / 2, o.fw * sc, o.fh * sc); ctx.restore(); } }); }
+      this.st("你的", 120, 98, 11, "#9fb8c0", 700); this.st("朋友的", 330, 98, 11, "#9fb8c0", 700);
+      const tg = tr.theirs && ((window.POKE_EVO || {})[tr.theirs.mon.id] || []).some((r) => r.trade); if (tg) { const tos = ((window.POKE_EVO || {})[tr.theirs.mon.id] || []).filter((r) => r.trade).slice(0, 2); this.st("交换后会进化成", C - 54, 246, 12, "#ffd75a", 800); tos.forEach((r, i) => { const o = ppSpr(r.to, "Idle", tr.theirs.mon.shiny); if (o) { const sc = Math.min(2.6, 46 / o.fh, 50 / o.fw), cx = C + 66 + i * 56; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(o.img, 0, 0, o.fw, o.fh, cx - o.fw * sc / 2, 246 - o.fh * sc / 2, o.fw * sc, o.fh * sc); ctx.restore(); } }); }
       this.st(tr.myOk ? (tr.theirOk ? "交换中…" : "你已确认，等朋友确认…") : tr.theirOk ? "朋友已确认，等你" : "两边都确认才会交换", C, 276, 11, "#9fb8c0", 700);
       btn(C - 130, 300, 120, 34, tr.myOk ? "已确认" : "确认交换", tr.theirs && !tr.myOk ? "#26a65b" : "#556", tr.theirs ? () => this.trConfirm() : null); btn(C + 10, 300, 120, 34, "重选", "#3a5a9a", () => this.trRepick());
       btn(C - 40, 346, 80, 24, "断开", "#7a3a3a", () => this.trClose(), 11); this.back(); return;

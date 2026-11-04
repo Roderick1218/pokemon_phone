@@ -4,6 +4,22 @@ A Pokemon pet game for Android. The game itself is a single HTML canvas game (bu
 
 Personal, non-commercial project for learning. Pokemon and its sprites belong to their respective owners.
 
+## Screenshots
+
+| First-run tutorial | Swipe in the menu | Home |
+| :---: | :---: | :---: |
+| <img src="docs/01-tutorial.png" width="220"> | <img src="docs/02-tutorial-swipe.png" width="220"> | <img src="docs/03-home.png" width="220"> |
+
+| App menu (Trade is on page 2) | Pick a Pokemon to trade | Both sides confirm |
+| :---: | :---: | :---: |
+| <img src="docs/04-menu.png" width="220"> | <img src="docs/05-trade-pick.png" width="220"> | <img src="docs/06-trade-confirm.png" width="220"> |
+
+| Evolution animation (skippable) | Trade done |
+| :---: | :---: |
+| <img src="docs/07-evolution.png" width="220"> | <img src="docs/08-trade-done.png" width="220"> |
+
+These are the game's own screens rendered at phone size, not photos of a device.
+
 ## What's in it
 
 - Raise Pokemon on habitats, send them on trips, battle wild Pokemon and climb an endless tower
@@ -48,6 +64,22 @@ If the Bluetooth link drops at the very last moment, one side can end up with th
 一个 Android 上的宝可梦养成游戏。游戏本体是一个单文件的 HTML 画布游戏（原本给圆形手表做的），放在 Flutter 的 WebView 里跑。Flutter 和少量 Kotlin 负责网页做不到的两件事：读手机真实步数，以及用蓝牙和朋友交换宝可梦。
 
 个人学习用，非商业。宝可梦和相关图片的版权属于原权利方。
+
+## 截图
+
+| 新手教学 | 教学：右边缘滑出菜单 | 主屏 |
+| :---: | :---: | :---: |
+| <img src="docs/01-tutorial.png" width="220"> | <img src="docs/02-tutorial-swipe.png" width="220"> | <img src="docs/03-home.png" width="220"> |
+
+| APP 菜单（交换在第 2 页） | 选要交换的宝可梦 | 两边确认 |
+| :---: | :---: | :---: |
+| <img src="docs/04-menu.png" width="220"> | <img src="docs/05-trade-pick.png" width="220"> | <img src="docs/06-trade-confirm.png" width="220"> |
+
+| 进化动画（可以跳过） | 交换完成 |
+| :---: | :---: |
+| <img src="docs/07-evolution.png" width="220"> | <img src="docs/08-trade-done.png" width="220"> |
+
+图是游戏按手机尺寸渲染出来的界面，不是真机拍照。
 
 ## 有什么
 
